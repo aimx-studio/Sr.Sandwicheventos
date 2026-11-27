@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sr. Sándwich – Refrigerios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&family=Playfair+Display+SC:wght@700&family=Shrikhand&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div class="container">
+
+  <!-- ===== ENCABEZADO ===== -->
+  <header>
+    <span class="badge">Refrigerios empresariales</span>
+    <h1 class="nombre">Sr. Sándwich</h1>
+    <div class="tagline">el mejor sabor</div>
+  </header>
+  <p class="aviso">📅 Realiza tu pedido con tiempo. Cubrimos pedidos de 100, 500 o 1.000 unidades. Para confirmar se adelanta el 40% del valor total. Expedimos factura electrónica.</p>
+
+<form id="pedidoForm">
+
+  <!-- ===== SÁNDWICH 15 CM SOLO ===== -->
+  <section class="menu-section" style="--i:0">
+    <h2 onclick="toggleMenu(this)">🥪 Sándwich 15 cm (solo)</h2>
+    <div class="platos" style="display:none;">
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SuperSandwich15cm" value="Súper Sándwich 15 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Súper Sándwich</label>
+          <span data-precio="10900">$10.900</span>
+          <input type="number" class="cantidad" name="SuperSandwich15cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, jamón mixto, salami, queso mozzarella, lechuga y salsa de la casa. Viene con salsa, pala y menta.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Hawaiano15cm" value="Hawaiano 15 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Hawaiano</label>
+          <span data-precio="11900">$11.900</span>
+          <input type="number" class="cantidad" name="Hawaiano15cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, piña, queso mozzarella y mayonesa. Viene con salsa, pala y menta.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Clasico15cm" value="Clásico 15 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Clásico</label>
+          <span data-precio="13900">$13.900</span>
+          <input type="number" class="cantidad" name="Clasico15cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, jamón ahumado, salami, pepinos agridulces, queso mozzarella, lechuga y salsa de la casa. Viene con salsa, pala y menta.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Pollo15cm" value="Pollo 15 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Pollo</label>
+          <span data-precio="13900">$13.900</span>
+          <input type="number" class="cantidad" name="Pollo15cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Pollo desmechado, queso mozzarella, lechuga y salsa de la casa. Viene con salsa, pala y menta.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Ahumado15cm" value="Ahumado 15 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Ahumado</label>
+          <span data-precio="13900">$13.900</span>
+          <input type="number" class="cantidad" name="Ahumado15cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón ahumado, queso mozzarella, lechuga y salsa de la casa. Viene con salsa, pala y menta.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Desmechado15cm" value="Desmechado 15 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Desmechado</label>
+          <span data-precio="13900">$13.900</span>
+          <input type="number" class="cantidad" name="Desmechado15cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Carne desmechada, apio, pimentón, cebolla, mostaza, salsa BBQ, pasta de tomate, lechuga, queso mozzarella y salsa de la casa. Viene con salsa, pala y menta.</div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== SÁNDWICH 15 CM CON JUGO ===== -->
+  <section class="menu-section" style="--i:1">
+    <h2 onclick="toggleMenu(this)">🧃 Sándwich 15 cm + jugo Hit</h2>
+    <div class="platos" style="display:none;">
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SuperSandwich15cmconjugoHit" value="Súper Sándwich 15 cm con jugo Hit" onchange="toggleCantidad(this); toggleDescripcion(this)">Súper Sándwich</label>
+          <span data-precio="14000">$14.000</span>
+          <input type="number" class="cantidad" name="SuperSandwich15cmconjugoHitCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, jamón mixto, salami, queso mozzarella, lechuga y salsa de la casa. Incluye jugo Hit. Viene con salsa, pala y menta.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Hawaiano15cmconjugoHit" value="Hawaiano 15 cm con jugo Hit" onchange="toggleCantidad(this); toggleDescripcion(this)">Hawaiano</label>
+          <span data-precio="14400">$14.400</span>
+          <input type="number" class="cantidad" name="Hawaiano15cmconjugoHitCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, piña, queso mozzarella y mayonesa. Incluye jugo Hit. Viene con salsa, pala y menta.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Clasico15cmconjugoHit" value="Clásico 15 cm con jugo Hit" onchange="toggleCantidad(this); toggleDescripcion(this)">Clásico</label>
+          <span data-precio="15400">$15.400</span>
+          <input type="number" class="cantidad" name="Clasico15cmconjugoHitCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, jamón ahumado, salami, pepinos agridulces, queso mozzarella, lechuga y salsa de la casa. Incluye jugo Hit. Viene con salsa, pala y menta.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Pollo15cmconjugoHit" value="Pollo 15 cm con jugo Hit" onchange="toggleCantidad(this); toggleDescripcion(this)">Pollo</label>
+          <span data-precio="15400">$15.400</span>
+          <input type="number" class="cantidad" name="Pollo15cmconjugoHitCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Pollo desmechado, queso mozzarella, lechuga y salsa de la casa. Incluye jugo Hit. Viene con salsa, pala y menta.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Ahumado15cmconjugoHit" value="Ahumado 15 cm con jugo Hit" onchange="toggleCantidad(this); toggleDescripcion(this)">Ahumado</label>
+          <span data-precio="15400">$15.400</span>
+          <input type="number" class="cantidad" name="Ahumado15cmconjugoHitCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón ahumado, queso mozzarella, lechuga y salsa de la casa. Incluye jugo Hit. Viene con salsa, pala y menta.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Desmechado15cmconjugoHit" value="Desmechado 15 cm con jugo Hit" onchange="toggleCantidad(this); toggleDescripcion(this)">Desmechado</label>
+          <span data-precio="15900">$15.900</span>
+          <input type="number" class="cantidad" name="Desmechado15cmconjugoHitCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Carne desmechada, apio, pimentón, cebolla, mostaza, salsa BBQ, pasta de tomate, lechuga, queso mozzarella y salsa de la casa. Incluye jugo Hit. Viene con salsa, pala y menta.</div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== JAMÓN Y QUESO ===== -->
+  <section class="menu-section" style="--i:2">
+    <h2 onclick="toggleMenu(this)">🥪 Jamón y queso</h2>
+    <div class="platos" style="display:none;">
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Jamonyqueso" value="Jamón y queso" onchange="toggleCantidad(this); toggleDescripcion(this)">Jamón y queso</label>
+          <span data-precio="9400">$9.400</span>
+          <input type="number" class="cantidad" name="JamonyquesoCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, jamón mixto, lechuga y queso, con salsa de la casa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="JamonyquesoconjugoHit" value="Jamón y queso con jugo Hit" onchange="toggleCantidad(this); toggleDescripcion(this)">Jamón y queso con jugo Hit</label>
+          <span data-precio="11500">$11.500</span>
+          <input type="number" class="cantidad" name="JamonyquesoconjugoHitCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, jamón mixto, lechuga y queso, con salsa de la casa. Incluye jugo Hit.</div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== SÁNDWICH 20 CM ===== -->
+  <section class="menu-section" style="--i:3">
+    <h2 onclick="toggleMenu(this)">🥪 Sándwich 20 cm</h2>
+    <div class="platos" style="display:none;">
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SuperSandwich20cm" value="Súper Sándwich 20 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Súper Sándwich</label>
+          <span data-precio="16900">$16.900</span>
+          <input type="number" class="cantidad" name="SuperSandwich20cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, jamón mixto, salami, queso mozzarella, lechuga y salsa de la casa. Pan semifrancés partido en dos, en caja de cartón, con servilleta, pala y menta.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Hawaiano20cm" value="Hawaiano 20 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Hawaiano</label>
+          <span data-precio="17900">$17.900</span>
+          <input type="number" class="cantidad" name="Hawaiano20cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, piña, queso mozzarella y mayonesa. Pan semifrancés partido en dos, en caja de cartón, con servilleta, pala y menta.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Clasico20cm" value="Clásico 20 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Clásico</label>
+          <span data-precio="20900">$20.900</span>
+          <input type="number" class="cantidad" name="Clasico20cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, jamón ahumado, salami, pepinos agridulces, queso mozzarella, lechuga y salsa de la casa. Pan semifrancés partido en dos, en caja de cartón, con servilleta, pala y menta.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Pollo20cm" value="Pollo 20 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Pollo</label>
+          <span data-precio="20900">$20.900</span>
+          <input type="number" class="cantidad" name="Pollo20cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Pollo desmechado, queso mozzarella, lechuga y salsa de la casa. Pan semifrancés partido en dos, en caja de cartón, con servilleta, pala y menta.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Ahumado20cm" value="Ahumado 20 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Ahumado</label>
+          <span data-precio="21900">$21.900</span>
+          <input type="number" class="cantidad" name="Ahumado20cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón ahumado, queso mozzarella, lechuga y salsa de la casa. Pan semifrancés partido en dos, en caja de cartón, con servilleta, pala y menta.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Desmechado20cm" value="Desmechado 20 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Desmechado</label>
+          <span data-precio="22900">$22.900</span>
+          <input type="number" class="cantidad" name="Desmechado20cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Carne desmechada, apio, pimentón, cebolla, mostaza, salsa BBQ, pasta de tomate, lechuga, queso mozzarella y salsa de la casa. Pan semifrancés partido en dos, en caja de cartón, con servilleta, pala y menta.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DETALLES DEL CLIENTE ===== -->
+  <section class="menu-section" style="--i:4">
+    <h2>📝 Detalles del Cliente</h2>
+    <div class="form-group">
+      <label for="nombre">👤 Nombre:</label>
+      <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+    </div>
+    <div class="form-group">
+      <label for="telefono">📞 Número de WhatsApp:</label>
+      <input type="tel" id="telefono" name="telefono" required placeholder="Ej: 3001234567">
+    </div>
+    <div class="form-group">
+      <label for="empresa">🏢 Empresa o evento:</label>
+      <input type="text" id="empresa" name="empresa" placeholder="Ej: Empresa XYZ / Cumpleaños">
+    </div>
+    <div class="form-group">
+      <label for="fechaEvento">📅 Fecha de entrega:</label>
+      <input type="date" id="fechaEvento" name="fechaEvento" required>
+    </div>
+    <div class="form-group">
+      <label for="horaEvento">⏰ Hora de entrega:</label>
+      <input type="time" id="horaEvento" name="horaEvento" required>
+    </div>
+    <div class="form-group">
+      <label for="tipoEntrega">📦 Tipo de entrega:</label>
+      <select id="tipoEntrega" name="tipoEntrega" required>
+        <option value="">-- Selecciona --</option>
+        <option value="Recoger en el local">Recoger en el local</option>
+        <option value="A domicilio">A domicilio</option>
+        
+      </select>
+    </div>
+    <div id="direccionField" class="form-group" style="display:none;">
+      <p id="costoDomicilio" style="display:none;color:red;font-weight:bold;">El costo del domicilio depende del barrio y se cuadra por WhatsApp.</p>
+      <label for="direccion">📍 Dirección:</label>
+      <input type="text" id="direccion" name="direccion">
+    </div>
+    <div class="form-group">
+      <label for="tipoPago">💰 Tipo de pago:</label>
+      <select id="tipoPago" name="tipoPago" required><option value="">-- Selecciona --</option><option value="Efectivo">Efectivo</option><option value="Llave">Llave</option><option value="Bancolombia">Bancolombia</option></select>
+    </div>
+    <div id="efectivoField" class="form-group" style="display:none;">
+      <label>💵 Con cuánto pagará:</label>
+      <small>Esto ayuda a preparar el cambio correcto 🙏</small>
+      <input type="text" id="efectivoCliente" name="efectivoMonto">
+    </div>
+    <div id="infoPago" style="display:none;">
+      <div class="info-transferencia" id="infoLlave" style="display:none;">
+        <div class="pago-titulo">Llave Bancolombia</div>
+        <div class="pago-cuenta">
+          <div class="pago-titular">👤 Nancy Cataño</div>
+          <div class="pago-dato"><span class="pago-num">39172092</span><button type="button" class="copiar" onclick="copiarDato(this, '39172092')">📋 Copiar</button></div>
+        </div>
+        <div class="pago-cuenta">
+          <div class="pago-titular">👤 María Velez</div>
+          <div class="pago-dato"><span class="pago-num">21451206</span><button type="button" class="copiar" onclick="copiarDato(this, '21451206')">📋 Copiar</button></div>
+        </div>
+        <small>Envía el pantallazo del pago por WhatsApp 🙏</small>
+      </div>
+      <div class="info-transferencia" id="infoBanco" style="display:none;">
+        <div class="pago-titulo">Bancolombia – Ahorros</div>
+        <div class="pago-cuenta">
+          <div class="pago-titular">👤 Nancy Cataño</div>
+          <div class="pago-dato"><span class="pago-num">27997396851</span><button type="button" class="copiar" onclick="copiarDato(this, '27997396851')">📋 Copiar</button></div>
+        </div>
+        <div class="pago-cuenta">
+          <div class="pago-titular">👤 María Velez</div>
+          <div class="pago-dato"><span class="pago-num">65193713194</span><button type="button" class="copiar" onclick="copiarDato(this, '65193713194')">📋 Copiar</button></div>
+        </div>
+        <small>Envía el pantallazo del pago por WhatsApp 🙏</small>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="chk"><input type="checkbox" id="factura" name="factura"> 🧾 Requiero factura electrónica</label>
+    </div>
+    <div id="nitField" class="form-group" style="display:none;">
+      <label for="nit">NIT / Razón social:</label>
+      <input type="text" id="nit" name="nit" placeholder="Ej: 900123456-7 / Empresa XYZ S.A.S.">
+    </div>
+    <div class="form-group">
+      <label for="especificaciones">📒 Especificaciones:</label>
+      <textarea id="especificaciones" name="especificaciones" rows="3" placeholder="Ej: cuántos de cada sabor, sabores de jugo, empaque especial..."></textarea>
+    </div>
+  </section>
+
+  <!-- ===== TOTAL ===== -->
+  <section class="menu-section" style="--i:5">
+    <h2>💸 Total: <span id="total">$0</span></h2>
+    <input type="hidden" name="totalPedido" id="totalPedido">
+    <p id="anticipo" class="anticipo">Anticipo 40% para confirmar: <b>$0</b></p>
+    <div class="form-group">
+      <label class="chk"><input type="checkbox" id="confirmPedido" required> ✅ Autorizo el tratamiento de mis datos para gestionar este pedido.</label>
+    </div>
+    <button type="submit" class="btn">📲 Enviar Pedido</button>
+  </section>
+
+</form>
+<footer>Sr. Sándwich · Carrera 48 # 48 17, Asturias, Itagüí</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
